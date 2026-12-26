@@ -21,9 +21,6 @@ services:
       traefik.http.services.meetme.loadbalancer.server.port: "3000"
       kuma.quandoevents.http.name: "Quando Events"
       kuma.quandoevents.http.url: "https://quando.filippo-orru.com"
-    networks:
-      - default
-      - traefik
 
   redis:
     image: redis:8.6
@@ -32,8 +29,3 @@ services:
       - 6379
     volumes:
       - ./redis-data:/data
-
-networks:
-  traefik:
-    external: true
-    name: traefik_proxy
